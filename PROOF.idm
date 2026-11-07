@@ -1,0 +1,12 @@
+note Swiss-Army-VPN proof: Ethernet 1500 MTU and 80-byte IPv6 WireGuard encapsulation budget
+value eth_mtu is 1500
+value ipv6_hdr is 40
+value udp_hdr is 8
+value wg_hdr is 32
+step l3_l4 is ipv6_hdr plus udp_hdr
+step overhead is l3_l4 plus wg_hdr
+step tunnel_mtu is eth_mtu minus overhead
+claim overhead same as 80
+claim tunnel_mtu same as 1420
+ask tunnel_mtu
+note [W] Swiss-Army-VPN proves 40-byte IPv6 plus 8-byte UDP plus 32-byte WireGuard headers sum to 80 bytes leaving a 1420-byte tunnel MTU from 1500, with 2 claims settled true and 0 failed.
