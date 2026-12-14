@@ -13,6 +13,10 @@ Not checked says what was not, and the one thing that would settle it.
 
 ### Changed
 
+- The app's one 6,506-line file is 23 files in folders by part, the longest 753 lines, so a person or a bot reads one part. Asked 23 Jul 2026.
+  Nothing the app does changed: built with the same compiler line, all 927 types, fields and methods match the old build's, instruction by
+  instruction; one changed number, planted, is caught [W, 14 Dec 2026].
+
 ### Deprecated
 
 ### Removed
@@ -22,3 +26,5 @@ Not checked says what was not, and the one thing that would settle it.
 ### Security
 
 ### Not checked
+
+- scripts/Build-Release.ps1 itself after its one new line (/recurse over src/app). Run it once; the same line works when the compiler is called by hand.

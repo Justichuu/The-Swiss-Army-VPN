@@ -92,7 +92,7 @@ def main() -> int:
         if body != canonical:
             raise AssertionError(f"Test-ManagedServerAddress drifted in {path}")
 
-    csharp = (ROOT / "src/SwissArmyVPN.cs").read_text(encoding="utf-8")
+    csharp = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "src/SwissArmyVPN.cs", *sorted((ROOT / "src/app").rglob("*.cs"))])
     expected = {
         "NordVpnHostnamePattern": r"^[a-z]{2}[0-9]+\.nordvpn\.com$",
         "SwissNordVpnHostnamePattern": r"^ch[0-9]+\.nordvpn\.com$",

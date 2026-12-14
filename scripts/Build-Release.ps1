@@ -204,7 +204,8 @@ try {
         /reference:System.ServiceProcess.dll `
         "/resource:$mandala,SwissArmyVpn.Mandala.jpg" `
         "/out:$executable" `
-        $sourceCode
+        $sourceCode `
+        "/recurse:$sourceDirectory\app\*.cs"
     if ($LASTEXITCODE -ne 0) {
         throw "C# compilation failed with exit code $LASTEXITCODE."
     }

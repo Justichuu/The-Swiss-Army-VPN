@@ -29,7 +29,8 @@ A managed upgrade also checks the existing folder. Keep the file list exact. Do 
 ## Tree
 
 ```
-src/         Windows app, installer, unlock
+src/         Windows app, installer, unlock. SwissArmyVPN.cs holds its settings and start;
+             app/ holds the rest by part: updates, vpn, firewall, network, ui (the window, VpnForm.*.cs)
 installer/   scripts and seed servers
 docs/        book, incidents, demo film
 scripts/     build and scrubber
