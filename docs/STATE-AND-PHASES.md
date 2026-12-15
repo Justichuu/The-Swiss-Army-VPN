@@ -30,7 +30,7 @@ powershell -File scripts/Scrub-SwissArmyVpnState.ps1 -PhaseMap
 | --- | --- | --- |
 | secret | passwords, GitHub tokens, private keys, session tokens | `[secret]` |
 | identity | home paths, emails, IP addresses | `[redacted]` |
-| ai-id | lines that name an AI product or say "I am an AI" | `[removed]` |
+| ai-id | words that name an AI product or say "I am an AI" | `[removed]` |
 
 If a secret is still readable after the pass, the tool fails. That is the witness.
 
@@ -51,11 +51,11 @@ These are the states the window can show. The eye is the short version.
 
 | Phase | What you see | Eye |
 | --- | --- | --- |
-| Disconnected | no tunnel, no kill switch | grey, half |
-| Connecting | waiting on Windows | grey, half |
+| Disconnected | no tunnel, no kill switch | red, open |
+| Connecting | waiting on Windows | red, open |
 | Protected | tunnel up, kill switch on | green, shut |
 | Connected without protection | tunnel up, kill switch off | red, open |
-| Internet blocked | kill switch on, no tunnel | red, open |
+| Internet blocked | kill switch on, no tunnel | green, shut |
 | Protection incomplete | rules only half there | red, open |
 | Firewall off | Windows Firewall is not protecting | red, open |
 | Unavailable | Windows would not answer | grey, half |

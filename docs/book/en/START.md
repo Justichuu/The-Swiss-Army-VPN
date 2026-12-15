@@ -13,7 +13,7 @@ You do not need to be a programmer.
 ## Get the app
 
 1. Open https://github.com/Justichuu/The-Swiss-Army-VPN/releases/latest
-2. Download the file named `Swiss Army VPN Distribution` and a version number. It ends in `.zip`.
+2. Download the file whose name starts with `Swiss.Army.VPN.Distribution`, followed by a version number. It ends in `.zip`.
 3. Right-click the zip. Choose Extract All. Keep the folder as it is.
 
 ## Install
@@ -39,7 +39,7 @@ If you do not have those details, ask your VPN’s own help pages. This project 
 3. Use the internet as you normally would.
 4. When you are done, click DISCONNECT + UNLOCK.
 
-If the eye is red and open, something is visible or blocked. Click REFRESH. If it stays wrong, unlock and stop.
+If the eye is red and open, traffic may be visible, or protection is off or incomplete. Click REFRESH. If it stays wrong, unlock and stop.
 
 ## If the internet dies
 

@@ -10,8 +10,8 @@ Windows RAS and the kill switch stay on a Windows machine. A Linux container tha
 docker compose -f docker/compose.yaml run --rm book
 ```
 
-It prints the pages. It does not need the network after the image exists.
+It prints the file names of the pages. It does not need the network after the image exists.
 
 ## Later
 
-When the scrubber and host-name tests live on the same branch, add them as a second service named `tools`. Same rule: offline, read-only repo, write reports to a local folder.
+The scrubber and host-name tests are in `tests/`, but no `tools` service runs them yet. Add it to `docker/compose.yaml` as a second service. Same rule: offline, read-only repo, write reports to a local folder.

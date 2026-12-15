@@ -33,7 +33,7 @@
     {
       "id": "assignment-secret",
       "kind": "secret",
-      "pattern": "(?i)(password|passwd|pwd|secret|api[_-]?key|access[_-]?token)\\s*[:=]\\s*\\S+"
+      "pattern": "(?i)(password|passwd|pwd|secret|api[_-]?key|access[_-]?token)[\"']?\\s*[:=]\\s*(?=\\S)(?:\"(?:\\\\.|[^\"\\\\\\r\\n])*\"|'[^'\\r\\n]*')?\\S*"
     }
   ],
   "identity_patterns": [

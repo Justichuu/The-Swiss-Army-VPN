@@ -9,22 +9,24 @@ Not checked says what was not, and the one thing that would settle it.
 
 ## [Unreleased]
 
-### Added
-
 ### Changed
 
 - The app's one 6,506-line file is 23 files in folders by part, the longest 753 lines, so a person or a bot reads one part. Asked 23 Jul 2026.
   Nothing the app does changed: built with the same compiler line, all 927 types, fields and methods match the old build's, instruction by
   instruction; one changed number, planted, is caught [W, 14 Dec 2026].
-
-### Deprecated
-
-### Removed
+- README lists what the app and a build need, the two main buttons, what stops the kill switch arming, and what Live monitor contacts
+  [R, 2026-12-14, read from the source].
 
 ### Fixed
 
-### Security
+- Eye colours for Disconnected, Connecting and Internet blocked, the status line colours and layout, and the first-day advice now match
+  the app's code [R, 2026-12-14].
+- The download name in README and Start here matches the dotted name GitHub gives release files [R, 2026-12-14].
+- The Docker page and the WireGuard note in PROOF.idm now say what is and is not built [R, 2026-12-14].
+- The scrubber redacts a password or other named secret written with a quoted key or a quoted value with spaces, as in JSON
+  [R, 2026-12-14; its new test lines have not been run].
 
 ### Not checked
 
 - scripts/Build-Release.ps1 itself after its one new line (/recurse over src/app). Run it once; the same line works when the compiler is called by hand.
+- The 2026-12-14 lines tagged [R]: no command was run. Running tests/Test-StatePhaseScrubber.py and the build would settle the code ones.

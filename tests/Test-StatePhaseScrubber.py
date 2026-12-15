@@ -16,6 +16,7 @@ import scrub_core  # noqa: E402
 
 PLANTED = """product=Swiss Army VPN
 password=hunter2-not-real
+{"password": "quoted-first quoted-second"}
 token=ghp_abcdefghijklmnopqrstuvwxyz123456
 github_pat_abcdefghijklmnopqrstuvwxyz123456
 -----BEGIN RSA PRIVATE KEY-----
@@ -48,6 +49,8 @@ def main() -> int:
 
         forbidden = [
             "hunter2-not-real",
+            "quoted-first",
+            "quoted-second",
             "ghp_abcdefghijklmnopqrstuvwxyz123456",
             "github_pat_abcdefghijklmnopqrstuvwxyz123456",
             "BEGIN RSA PRIVATE KEY",

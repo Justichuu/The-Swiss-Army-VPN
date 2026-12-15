@@ -7,7 +7,7 @@ Green and red stay opposite. Left is go. Right is stop. Grey means we have not p
 | Colour | Hex | Lid | Meaning |
 | --- | --- | --- | --- |
 | green | `#2CC478` | shut | Hidden. Traffic is not observable. |
-| red | `#E24448` | open | Watched. Traffic can be seen, or the lock is hurting you. |
+| red | `#E24448` | open | Watched. Traffic can be seen, or protection is off or incomplete. |
 | grey | `#808694` | half | Unknown. |
 
 The mandala tints to the same colour. One object. Not two icons fighting.
@@ -22,15 +22,15 @@ The mandala tints to the same colour. One object. Not two icons fighting.
 | clear credentials | brown | `#744E2E` |
 | disabled | grey | `#3F434C` |
 
-The window is 418 wide. The two big buttons are the same size. The four small ones are the same size. The three monitor checks sit on one row. That is the symmetry. Do not break it for a new feature. Add a row, or make a pair.
+The window is 418 wide. The two big buttons are the same size. The four small ones are the same size. The three status lines stack on three rows. That is the symmetry. Do not break it for a new feature. Add a row, or make a pair.
 
 ## Status lines
 
 | Line | Off | On |
 | --- | --- | --- |
-| traffic | grey `#848B97` | red if proving, then the live numbers |
-| route | grey | blue `#5496EB` |
-| leak | grey | blue `#5496EB` |
+| traffic | grey `#848B97` | red while not protected, then the live numbers, coloured by ping time |
+| route | grey | blue `#5496EB` while checking, then green, amber or red |
+| leak | grey | blue `#5496EB` while checking, then green, amber or red |
 
 ## Maps this key belongs to
 

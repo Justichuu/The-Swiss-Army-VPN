@@ -43,14 +43,20 @@ Green shut eye: hidden. Red open eye: watched. The lid moves; a hidden eye does 
 - Checks release files by checksum
 - Installs, uninstalls, and has Emergency Unlock
 
+## What you need
+
+- Windows 10 or Windows 11, with Windows Firewall turned on
+- A VPN login that works with Windows IKEv2
+
 ## Install
 
 1. Open the [latest GitHub Release](https://github.com/Justichuu/The-Swiss-Army-VPN/releases/latest).
-2. Download `Swiss Army VPN Distribution <VERSION>.zip`. Do not use the green **Code → Download ZIP** button. That zip is source, not the app.
+2. Download `Swiss.Army.VPN.Distribution.<VERSION>.zip` (a zip you build yourself has spaces instead of dots). Do not use the green **Code → Download ZIP** button. That zip is source, not the app.
 3. Keep the matching source zip beside it if you share the app.
 4. Extract the folder. Do not split the files.
 5. Run `Install Swiss Army VPN.exe`.
 6. Open the window. Choose **SET UP SIGN-IN**. Type the username and password for this VPN.
+7. Choose **CONNECT + ARM** to connect with the kill switch on. Choose **DISCONNECT + UNLOCK** when you are done.
 
 Installing or changing the lock needs administrator permission. Logins are never in the zip.
 
@@ -70,6 +76,8 @@ Private updates need GitHub CLI 2.96+ and `gh auth login` with a person who can 
 
 ## Build
 
+Building needs Windows, Python 3 and the 64-bit C# compiler from .NET Framework 4. The tests are listed in [Witness](docs/book/en/WITNESS.md).
+
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
 ```
@@ -79,6 +87,10 @@ Output goes to `artifacts\builds\<version>\`.
 ## Important
 
 The kill switch can cut the whole computer off the internet. That is the point. **DISCONNECT + UNLOCK** gives the net back. If the window is gone, use Emergency Unlock.
+
+The kill switch will not arm while an adapter it cannot cover is active, such as a Teredo, ISATAP or 6to4 tunnel.
+
+**Live monitor** is off until you tick it. When on, it can ping `1.1.1.1` and ask `api.ipify.org` and `api6.ipify.org` for your public address. It does not test DNS or browser WebRTC.
 
 Builds are unsigned. SmartScreen may complain. The verifier checks checksums. It does not sign the file.
 
@@ -102,6 +114,6 @@ Builds are unsigned. SmartScreen may complain. The verifier checks checksums. It
 ⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁⠀⠀⠀
 ```
 
-The Nord app is heavy. This is unofficial. Not affiliated. GPL-3.0-only.
+The Nord app is heavy. This is unofficial. Not affiliated. [GPL-3.0-only](LICENSE).
 
 Justichuu on GitHub: https://github.com/Justichuu

@@ -1,4 +1,5 @@
 note Swiss-Army-VPN proof: Ethernet 1500 MTU and 80-byte IPv6 WireGuard encapsulation budget
+note This app uses Windows IKEv2 and does not drive WireGuard, so these numbers do not describe its tunnel.
 value eth_mtu is 1500
 value ipv6_hdr is 40
 value udp_hdr is 8
