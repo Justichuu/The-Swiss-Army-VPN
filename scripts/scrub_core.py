@@ -99,7 +99,8 @@ def walk_sources(source: Path, rules: dict) -> list[Path]:
     for path in source.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in {".git", "artifacts", "node_modules"} for part in path.parts):
+        # Only folders inside the source count, so a source kept under artifacts/ is still read.
+        if any(part in {".git", "artifacts", "node_modules"} for part in path.relative_to(source).parts):
             continue
         if should_skip(path, rules):
             continue
