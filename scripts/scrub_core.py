@@ -135,7 +135,8 @@ def scrub(source: Path, output: Path | None, scan_only: bool) -> dict:
             written.append(str(target))
             leftover.extend(verify(redacted, compiled))
         elif scan_only:
-            leftover.extend(verify(redacted, compiled) if file_findings else [])
+            # Nothing is written, so what is left to share is the source itself.
+            leftover.extend(verify(text, compiled))
 
     witness = find_local_witness()
     report = {
