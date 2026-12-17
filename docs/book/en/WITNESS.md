@@ -10,6 +10,7 @@ This follows ChuuMind: no CAPTCHA, no face video as proof of humanity, no timed 
 | --- | --- |
 | `tests/Test-ManagedServerAddress.py` | Host names are accepted or refused on purpose |
 | `tests/Test-StatePhaseScrubber.py` | Secrets do not survive a scrub |
+| `tests/SwissArmyVpn.Tests.ps1` | Pester: the PowerShell helpers answer as meant |
 | `scripts/Build-Release.ps1` | The Windows package matches its version and layout |
 
 You can run the Python tests with no window and no camera. That is enough for a pull request.
