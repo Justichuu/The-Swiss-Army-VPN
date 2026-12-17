@@ -24,7 +24,14 @@ Not checked says what was not, and the one thing that would settle it.
 - The download name in README and Start here matches the dotted name GitHub gives release files [R, 2026-12-14].
 - The Docker page and the WireGuard note in PROOF.idm now say what is and is not built [R, 2026-12-14].
 - The scrubber redacts a password or other named secret written with a quoted key or a quoted value with spaces, as in JSON
-  [R, 2026-12-14; its new test lines have not been run].
+  [R, 2026-12-14; W, 2026-12-17: tests/Test-StatePhaseScrubber.py PASS].
+- The scrubber reads a dump kept under a folder named artifacts; it used to read nothing there and call it safe
+  [W, 2026-12-17: Test-StatePhaseScrubber.py fails on the old code, passes now].
+- Scrubber --scan-only judges the source it read, so a dump holding a password is no longer called safe to share
+  [W, 2026-12-17].
+- A server name that ends in a number, such as 127.1, is refused; Windows can read it as an IP address and slip past the
+  loopback rule [W for the Python mirror, 2026-12-17; R for the C# and PowerShell copies].
+- Tests run on Ubuntu and Windows on every pull request, with Pester tests for the PowerShell helpers [R; CI is the witness].
 
 ### Not checked
 
