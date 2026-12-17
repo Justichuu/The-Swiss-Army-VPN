@@ -71,6 +71,10 @@ $rejected = @(
     'example.com.'
     'exa..mple.com'
     'bad host.com'
+    '127.1'
+    '999.1.1.1'
+    '1.2.3'
+    '0x7f.1'
 )
 
 $failures = @()

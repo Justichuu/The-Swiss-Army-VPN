@@ -74,6 +74,9 @@ namespace SwissArmyVpn
 
             string[] labels = candidate.Split('.');
             if (labels.Length < 2) return false;
+            // A last label that starts with a digit, as in 127.1 or 999.1.1.1, can read as an IP.
+            char first = labels[labels.Length - 1][0];
+            if (first < 'a' || first > 'z') return false;
             for (int i = 0; i < labels.Length; i++)
             {
                 if (!SafeDnsLabelPattern.IsMatch(labels[i])) return false;

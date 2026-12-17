@@ -60,7 +60,7 @@ def is_safe_vpn_endpoint(value: str | None) -> bool:
     if re.search(r"[^a-z0-9._-]", candidate):
         return False
     labels = candidate.split(".")
-    if len(labels) < 2:
+    if len(labels) < 2 or not re.match(r"[a-z]", labels[-1]):
         return False
     return all(LABEL.match(label) for label in labels)
 
@@ -143,6 +143,10 @@ def main() -> int:
         "example.com.",
         "exa..mple.com",
         "bad host.com",
+        "127.1",
+        "999.1.1.1",
+        "1.2.3",
+        "0x7f.1",
     ]
 
     failures = []
