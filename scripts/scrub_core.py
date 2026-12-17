@@ -99,7 +99,8 @@ def walk_sources(source: Path, rules: dict) -> list[Path]:
     for path in source.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in {".git", "artifacts", "node_modules"} for part in path.parts):
+        # Only folders inside the source count, so a source kept under artifacts/ is still read.
+        if any(part in {".git", "artifacts", "node_modules"} for part in path.relative_to(source).parts):
             continue
         if should_skip(path, rules):
             continue
@@ -134,7 +135,8 @@ def scrub(source: Path, output: Path | None, scan_only: bool) -> dict:
             written.append(str(target))
             leftover.extend(verify(redacted, compiled))
         elif scan_only:
-            leftover.extend(verify(redacted, compiled) if file_findings else [])
+            # Nothing is written, so what is left to share is the source itself.
+            leftover.extend(verify(text, compiled))
 
     witness = find_local_witness()
     report = {

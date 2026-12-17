@@ -75,6 +75,16 @@ def main() -> int:
         if "Ask for that witness" not in report["ask_later"]:
             failures.append("missing ask-later note for Justichuu's local witness")
 
+        # A dump kept under an artifacts folder is still read, and scan-only judges the source.
+        nested = work / "artifacts" / "dump"
+        nested.mkdir(parents=True)
+        (nested / "state.txt").write_text("password=hunter2-not-real\n", encoding="utf-8")
+        scan = scrub_core.scrub(nested, None, scan_only=True)
+        if scan["finding_files"] != 1:
+            failures.append("scan under artifacts/ read %d files" % scan["finding_files"])
+        if scan["safe_to_share"] or not scan["leftover_secrets"]:
+            failures.append("scan-only called a dump with a password safe to share")
+
         compiled = scrub_core.compile_rules(rules)
         repo_secrets = []
         for path in scrub_core.walk_sources(ROOT, rules):

@@ -54,6 +54,8 @@ function Test-ManagedServerAddress {
     if ($normalized -notmatch '^[a-z0-9._-]+$') { return $false }
     $labels = $normalized.Split('.')
     if ($labels.Count -lt 2) { return $false }
+    # A last label that starts with a digit, as in 127.1 or 999.1.1.1, can read as an IP.
+    if ($labels[-1] -notmatch '^[a-z]') { return $false }
     foreach ($label in $labels) {
         if ($label -notmatch '^(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?|xn--[a-z0-9-]{1,59})$') {
             return $false
