@@ -1,0 +1,12 @@
+# Findings that are known not to be leaks, one gitleaks fingerprint per line.
+# Fingerprint = commit:file:rule:line. Only that exact old finding is skipped;
+# the same kind of thing in any new commit still fails the scan.
+# the-swiss-army-vpn: planted fake values the scrubber test must remove, and a README example token.
+8701720c29d16ce9dff70930d1c20625e5102732:tests/Test-StatePhaseScrubber.py:jwt:24
+8701720c29d16ce9dff70930d1c20625e5102732:tests/Test-StatePhaseScrubber.py:personal-home-path:25
+8701720c29d16ce9dff70930d1c20625e5102732:tests/Test-StatePhaseScrubber.py:personal-home-path:55
+88ffe2ae5f816dd4b358a968a4ded5ca05f16e3e:tests/Test-StatePhaseScrubber.py:jwt:24
+88ffe2ae5f816dd4b358a968a4ded5ca05f16e3e:tests/Test-StatePhaseScrubber.py:personal-home-path:25
+88ffe2ae5f816dd4b358a968a4ded5ca05f16e3e:tests/Test-StatePhaseScrubber.py:personal-home-path:55
+cb26e7d394855ad587bfcc44607f64558ba2c124:server/README.md:curl-auth-header:58
+tests/Test-StatePhaseScrubber.py:jwt:25
