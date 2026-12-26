@@ -1,0 +1,26 @@
+# Build output
+artifacts/
+bin/
+obj/
+.vs/
+*.exe
+*.pdb
+*.zip
+*.sha256
+desktop.ini
+
+# Local and secret material
+.env
+.env.*
+credentials.txt
+*.pfx
+*.p12
+*.snk
+
+# Workspace-only files
+work/
+outputs/
+SwissArmyVPN.cpu-probe.cs
+SwissArmyVPN.monitor-probe.cs
+__pycache__/
+*.pyc
